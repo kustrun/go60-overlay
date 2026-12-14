@@ -12,7 +12,7 @@ public struct TypingSession: Sendable {
 
     public static let impliedModifierWindow = 0.03
     public static let maxTypedLength = 400
-    public static let maxLogLines = 7
+    public static let maxLogLines = 5
 
     public init() {}
 

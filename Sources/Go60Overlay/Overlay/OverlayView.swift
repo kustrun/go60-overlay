@@ -151,5 +151,6 @@ private func panel<Content: View>(_ title: String, @ViewBuilder content: () -> C
     }
     .padding(10)
     .frame(maxWidth: .infinity, minHeight: 160, maxHeight: 160, alignment: .topLeading)
-    .background(RoundedRectangle(cornerRadius: 10).fill(.white.opacity(0.06)))
+    .background(.white.opacity(0.06))
+    .clipShape(RoundedRectangle(cornerRadius: 10))  // never draw past the panel
 }
