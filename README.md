@@ -6,7 +6,7 @@ other ZMK keymap as a simple grid.
 
 > Unofficial. Not affiliated with or endorsed by MoErgo.
 
-![Go60 Overlay demo: typing, symbol and keypad layers, and a held Magic layer](docs/demo.gif)
+<img src="docs/demo.gif" width="1000" alt="Go60 Overlay demo: typing on the Base, Keypad and SymbolNav layers, then holding Magic">
 
 ## Features
 

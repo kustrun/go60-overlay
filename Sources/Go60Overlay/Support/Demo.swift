@@ -40,7 +40,7 @@ enum Demo {
                 .background(Color(red: 0.16, green: 0.18, blue: 0.21))
                 .environment(\.colorScheme, .dark)
             let renderer = ImageRenderer(content: view)
-            renderer.scale = 1
+            renderer.scale = 2  // retina-sharp; README shows it at half size
             if let image = renderer.cgImage { frames.append(Frame(image: image, seconds: seconds)) }
         }
 
