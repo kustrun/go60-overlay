@@ -13,7 +13,7 @@ enum Snapshot {
         do {
             let keymap = try KeymapParser.parse(String(contentsOfFile: arguments[flag + 1], encoding: .utf8))
             let layer = arguments.count > flag + 3 ? Int(arguments[flag + 3]) ?? 0 : 0
-            let view = KeyboardView(keymap: keymap, layer: layer, labels: KeyLabels())
+            let view = KeyboardView(keymap: keymap, layer: layer, labels: KeyLabels(followsInputSource: false))
                 .padding(18)
                 .background(Color.black.opacity(0.78), in: RoundedRectangle(cornerRadius: 20))
                 .foregroundStyle(.white)

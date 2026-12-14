@@ -16,7 +16,11 @@ final class AppController {
     }
 
     let preferences = Preferences()
-    let keyLabels = KeyLabels()
+    let keyLabels: KeyLabels
+
+    init(keyLabels: KeyLabels = KeyLabels()) {
+        self.keyLabels = keyLabels
+    }
     private(set) var keymap: Keymap?
     private(set) var mode = Mode.hidden
     private(set) var session = TypingSession()
@@ -203,3 +207,23 @@ final class AppController {
         registerPeekSignals()
     }
 }
+
+#if DEBUG
+/// Debug-only hooks used by `Demo` to script the overlay without a real keyboard.
+extension AppController {
+    func demoLoad(_ keymap: Keymap) {
+        self.keymap = keymap
+        mode = .interactive
+    }
+
+    func demoInput(_ event: InputEvent) {
+        if let keymap { session.handle(event, keymap: keymap) }
+    }
+
+    func demoPeek(_ layer: String?) {
+        session.reset()
+        mode = layer.map { .peek(layer: $0) } ?? .interactive
+        session.displayedLayer = layer.flatMap { keymap?.layerIndex(named: $0) } ?? 0
+    }
+}
+#endif

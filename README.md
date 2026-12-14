@@ -6,6 +6,8 @@ other ZMK keymap as a simple grid.
 
 > Unofficial. Not affiliated with or endorsed by MoErgo.
 
+![Go60 Overlay demo: typing, symbol and keypad layers, and a held Magic layer](docs/demo.gif)
+
 ## Features
 
 - **Load any ZMK `.keymap`**, e.g. one downloaded from the MoErgo Layout Editor. It understands ZMK's
@@ -62,8 +64,9 @@ swift test       # unit tests (parser, layouts, input logic)
 - `Sources/Go60OverlayCore`: platform-independent logic (keymap parsing, physical layouts, key
   matching, layer-peek and double-tap state machines). Fully unit-tested.
 - `Sources/Go60Overlay`: the SwiftUI/AppKit app (menu bar, overlay panel, Carbon hot keys, setup wizard).
-- Debug builds can render the keyboard to an image:
-  `$(swift build --show-bin-path)/Go60Overlay --snapshot my.keymap out.png [layer]`.
+- Debug builds can render offscreen (no screen capture), for docs and visual checks:
+  `Go60Overlay --snapshot my.keymap out.png [layer]` and `Go60Overlay --demo my.keymap demo.gif`
+  (binary at `$(swift build --show-bin-path)/Go60Overlay`).
 
 Build settings: `BUNDLE_ID`, `VERSION` and `SIGN_IDENTITY` environment variables for
 `scripts/build-app.sh`. Put your own `AppIcon.icns` / `MenuIcon.png` in `branding/` (ignored by git)

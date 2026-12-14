@@ -150,6 +150,6 @@ private func panel<Content: View>(_ title: String, @ViewBuilder content: () -> C
         content()
     }
     .padding(10)
-    .frame(maxWidth: .infinity, minHeight: 120, alignment: .topLeading)
+    .frame(maxWidth: .infinity, minHeight: 160, maxHeight: 160, alignment: .topLeading)
     .background(RoundedRectangle(cornerRadius: 10).fill(.white.opacity(0.06)))
 }

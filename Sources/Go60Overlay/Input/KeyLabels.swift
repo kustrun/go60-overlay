@@ -8,8 +8,11 @@ import Go60OverlayCore
 final class KeyLabels {
     private var cache: [Int: String] = [:]
     private var observer: NSObjectProtocol?
+    private let followsInputSource: Bool
 
-    init() {
+    /// - Parameter followsInputSource: false keeps the keymap's US labels (used for screenshots).
+    init(followsInputSource: Bool = true) {
+        self.followsInputSource = followsInputSource
         observer = DistributedNotificationCenter.default().addObserver(
             forName: NSNotification.Name(kTISNotifySelectedKeyboardInputSourceChanged as String),
             object: nil, queue: .main
@@ -20,7 +23,7 @@ final class KeyLabels {
 
     /// The legend for a key action, or nil to keep the keymap's US label (shortcuts, non-printing keys).
     func label(for action: KeyAction?, shifted: Bool = false) -> String? {
-        guard let action, let code = action.macKeyCode, action.modifiers.isSubset(of: [.shift]),
+        guard followsInputSource, let action, let code = action.macKeyCode, action.modifiers.isSubset(of: [.shift]),
               ModifierKey.forKeyCode(code) == nil else { return nil }
         let shift = shifted || action.modifiers.contains(.shift)
         let key = Int(code) << 1 | (shift ? 1 : 0)
