@@ -105,6 +105,15 @@ final class AppController {
         }
     }
 
+    func reportBug() {
+        BugReport.open(.init(keymap: keymap,
+                             learnedLayers: preferences.peekSignals.compactMap(\.layer),
+                             hasAccessibility: hasAccessibility,
+                             doubleTapEnabled: preferences.doubleTapOptionEnabled,
+                             peekDelay: preferences.peekDelay,
+                             lastError: status))
+    }
+
     func copyFirmwareSnippet() {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(FirmwareSnippet.peekBehaviors, forType: .string)

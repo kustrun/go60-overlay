@@ -58,6 +58,7 @@ private struct MenuContent: View {
             }
         }
         Divider()
+        Button("Report a Bug…", action: controller.reportBug)
         Button("Settings…") {
             NSApp.activate()
             openSettings()
