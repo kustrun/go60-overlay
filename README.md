@@ -18,7 +18,7 @@ other ZMK keymap as a simple grid.
   Nothing reaches other apps. Double-tap Option again to close; focus returns where you were.
 - **Layer peek**: hold a layer key on its own and that layer pops up; press another key and it stays
   hidden. This needs a small addition to your keyboard firmware (below).
-- Key legends follow your active macOS input source (e.g. German or Slovenian layouts).
+- Key legends follow your active macOS input source (e.g. German or French layouts).
 - **Report a Bug…**: describe what went wrong in one box, press **Continue on GitHub**. A pre-filled
   issue opens with technical details attached (versions, keyboard model, settings; never your keymap
   or what you type), ready to submit with your GitHub account.
