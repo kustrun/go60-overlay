@@ -39,20 +39,12 @@ and whether it was Option; it never stores, logs or sends what you type. Everyth
 Ad-hoc signed builds look like a new app to macOS after every rebuild, so the permission has to be
 granted again. Sign with your own identity to avoid that: `SIGN_IDENTITY="Your Identity" scripts/build-app.sh`.
 
-## Layer peek firmware
+## Layer pop-ups (firmware)
 
-ZMK keyboards don't tell the computer which layer is active. The snippet in
-[`firmware/peek-behaviors.dtsi`](firmware/peek-behaviors.dtsi) makes the Magic, SymbolNav and Keypad
-keys of the default Go60 layout send hidden keys (F16–F19) that the app catches system-wide.
-
-1. In the MoErgo Layout Editor, paste the file into **Custom Defined Behaviors**
-   (or use **Copy Firmware Code** in the app's menu).
-2. Set these keys to **Custom Behavior**: Magic → `&magic_peek` (on every layer),
-   SymbolNav → `&td_symnav_peek`, Keypad → `&td_keypad_peek`.
-3. Save and Build, flash both halves, then run **Set Up Layer Keys…** in the app.
-
-The Magic key then works as: hold = Magic layer, double-tap = status lights. Adjust the layer names
-in the snippet if your layout uses different ones.
+ZMK keyboards don't tell the computer which layer is active. A short addition to your layout in the
+MoErgo Layout Editor makes the layer keys send hidden keys (F16–F19) that the app catches.
+**Step-by-step guide with screenshots: [docs/SETUP.md](docs/SETUP.md).** The code itself is in
+[`firmware/peek-behaviors.dtsi`](firmware/peek-behaviors.dtsi).
 
 ## Development
 

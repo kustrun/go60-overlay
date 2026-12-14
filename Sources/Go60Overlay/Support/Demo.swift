@@ -54,12 +54,14 @@ enum Demo {
             capture(0.12)
         }
 
+        // Walk the layers in tab order: Base → Keypad → SymbolNav → Magic.
         capture(1.2)
         for (code, character) in [(4, "h"), (34, "i"), (49, " ")] { key(UInt16(code), character) }
+        capture(0.6)
+        for (code, character) in [(89, "7"), (91, "8"), (92, "9")] { key(UInt16(code), character) }  // Keypad
+        capture(0.8)
         key(25, "(", modifiers: [.shift])  // SymbolNav + Y
         key(29, ")", modifiers: [.shift])  // SymbolNav + U
-        capture(0.8)
-        for (code, character) in [(49, " "), (89, "7"), (91, "8"), (92, "9")] { key(UInt16(code), character) }
         capture(1.2)
         controller.demoPeek("Magic")  // a layer key held on its own
         capture(2.0)
