@@ -1,17 +1,10 @@
 import AppKit
 import Go60OverlayCore
 
-/// Bug reports: the user writes one sentence; the app adds technical details (never the keymap file,
-/// typed text, file paths or input sources) and sends both to an anonymous relay (see `relay/`).
-/// Without a relay configured it opens a pre-filled GitHub issue instead.
+/// Bug reports: the user writes what went wrong; the app adds technical details (never the keymap file,
+/// typed text, file paths or input sources) and opens a pre-filled issue on GitHub to submit.
 enum BugReport {
     static let repository = "kustrun/go60-overlay"
-
-    /// Set at build time (`BUG_REPORT_URL`), stored in Info.plist.
-    static var relay: URL? {
-        (Bundle.main.object(forInfoDictionaryKey: "BugReportRelay") as? String)
-            .flatMap { $0.isEmpty ? nil : URL(string: $0) }
-    }
 
     struct Context {
         var keymap: Keymap?
@@ -44,19 +37,7 @@ enum BugReport {
         }
     }
 
-    /// Sends the report anonymously. Returns the new issue's address.
-    static func send(description: String, context: Context) async throws -> URL? {
-        guard let relay else { throw URLError(.unsupportedURL) }
-        var request = URLRequest(url: relay)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONEncoder().encode(["description": description, "details": context.details])
-        let (data, response) = try await URLSession.shared.data(for: request)
-        guard (response as? HTTPURLResponse)?.statusCode == 201 else { throw URLError(.badServerResponse) }
-        return (try? JSONDecoder().decode([String: String].self, from: data))?["url"].flatMap(URL.init(string:))
-    }
-
-    /// Fallback: a pre-filled issue on GitHub (needs a GitHub account).
+    /// Opens the pre-filled issue in the browser; the user submits it with their GitHub account.
     static func openOnGitHub(description: String, context: Context) {
         var components = URLComponents(string: "https://github.com/\(repository)/issues/new")!
         components.queryItems = [
