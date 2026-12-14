@@ -19,8 +19,9 @@ other ZMK keymap as a simple grid.
 - **Layer peek**: hold a layer key on its own and that layer pops up; press another key and it stays
   hidden. This needs a small addition to your keyboard firmware (below).
 - Key legends follow your active macOS input source (e.g. German or Slovenian layouts).
-- **Report a Bug…** in the menu opens a pre-filled GitHub issue with technical details only
-  (app and macOS version, keyboard model, settings). You see and can edit everything before sending.
+- **Report a Bug…**: write one sentence, press Send. Technical details (versions, keyboard model,
+  settings; never your keymap or what you type) are attached and shown before sending. Reports go
+  through an anonymous relay ([relay/](relay/README.md)), so no GitHub account is needed.
 
 ## Install
 

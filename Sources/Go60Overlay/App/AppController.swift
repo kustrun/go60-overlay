@@ -105,13 +105,10 @@ final class AppController {
         }
     }
 
-    func reportBug() {
-        BugReport.open(.init(keymap: keymap,
-                             learnedLayers: preferences.peekSignals.compactMap(\.layer),
-                             hasAccessibility: hasAccessibility,
-                             doubleTapEnabled: preferences.doubleTapOptionEnabled,
-                             peekDelay: preferences.peekDelay,
-                             lastError: status))
+    var bugReportContext: BugReport.Context {
+        .init(keymap: keymap, learnedLayers: preferences.peekSignals.compactMap(\.layer),
+              hasAccessibility: hasAccessibility, doubleTapEnabled: preferences.doubleTapOptionEnabled,
+              peekDelay: preferences.peekDelay, lastError: status)
     }
 
     func copyFirmwareSnippet() {

@@ -16,6 +16,10 @@ struct Go60OverlayApp: App {
                 Image(systemName: "keyboard")
             }
         }
+        Window("Report a Bug", id: "report-bug") {
+            BugReportView(context: appDelegate.controller.bugReportContext)
+        }
+        .windowResizability(.contentSize)
         Settings {
             SettingsView(preferences: appDelegate.controller.preferences)
         }
@@ -42,6 +46,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 private struct MenuContent: View {
     let controller: AppController
     @Environment(\.openSettings) private var openSettings
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         Button(controller.mode == .interactive ? "Hide Overlay" : "Show Overlay", action: controller.toggleOverlay)
@@ -58,7 +63,10 @@ private struct MenuContent: View {
             }
         }
         Divider()
-        Button("Report a Bug…", action: controller.reportBug)
+        Button("Report a Bug…") {
+            NSApp.activate()
+            openWindow(id: "report-bug")
+        }
         Button("Settings…") {
             NSApp.activate()
             openSettings()
